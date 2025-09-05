@@ -1,0 +1,7 @@
+﻿@model IEnumerable<TodoListApp.Models.TodoItem>
+
+<h2>Todo List</h2>
+
+@await Component.InvokeAsync("TodoCreate")
+
+@await Component.InvokeAsync("TodoList", new { filter = Context.Request.Query["filter"].ToString() })

@@ -1,0 +1,17 @@
+﻿@model IEnumerable<TodoListApp.Models.TodoItem>
+
+<h3>Список задач</h3>
+<div>
+    <a asp-controller="Todo" asp-action="Index">Усі</a> |
+    <a asp-route-filter="active">Незавершені</a> |
+    <a asp-route-filter="completed">Завершені</a>
+</div>
+
+<ul>
+    @foreach (var item in Model)
+    {
+        <li>
+            @await Component.InvokeAsync("TodoItem", new { item })
+        </li>
+    }
+</ul>

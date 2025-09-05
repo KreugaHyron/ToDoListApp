@@ -1,0 +1,15 @@
+﻿@model TodoListApp.Models.TodoItem
+
+<form asp-controller="Todo" asp-action="Toggle" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit">@((Model.IsCompleted ? "✅" : "⬜"))</button>
+</form>
+
+<span style="@(Model.IsCompleted ? "text-decoration:line-through" : "")">
+    @Model.Title (@Model.CreatedAt.ToShortDateString())
+</span>
+
+<form asp-controller="Todo" asp-action="Delete" method="post" style="display:inline">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit">❌</button>
+</form>
